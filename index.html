@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e19">
+<title>Finora APK Studio</title><style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#080e19;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px;
+border-bottom:1px solid #263752;
+font-size:21px;
+font-weight:bold;
+letter-spacing:2px;
+}
+header span{color:#55dfbd}
+main{
+max-width:1000px;
+margin:45px auto;
+padding:20px;
+}
+.hero{
+margin-bottom:35px;
+}
+.badge{
+color:#55dfbd;
+border:1px solid #28685a;
+padding:7px 12px;
+border-radius:30px;
+font-size:11px;
+}
+h1{
+font-size:clamp(35px,7vw,58px);
+margin-bottom:12px;
+}
+p{
+color:#a8b5c9;
+line-height:1.7;
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+.card{
+background:linear-gradient(145deg,#142239,#101a2b);
+padding:25px;
+border:1px solid #263752;
+border-radius:18px;
+}
+label{
+display:block;
+margin:17px 0 8px;
+color:#b8c6d9;
+font-size:13px;
+}
+input{
+width:100%;
+padding:15px;
+border:1px solid #344763;
+background:#091321;
+border-radius:9px;
+color:white;
+outline:none;
+}
+input:focus{
+border-color:#55dfbd;
+}
+button{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:0;
+border-radius:9px;
+background:#55dfbd;
+color:#06130f;
+font-weight:bold;
+cursor:pointer;
+}
+button:hover{opacity:.85}
+.secondary{
+background:#20334c;
+color:white;
+}
+pre{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+background:#081321;
+padding:15px;
+border-radius:10px;
+color:#55dfbd;
+font-size:12px;
+min-height:100px;
+}
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:25px;
+}
+.feature{
+padding:18px;
+background:#111d30;
+border:1px solid #263752;
+border-radius:12px;
+}
+.feature b{
+display:block;
+margin-bottom:8px;
+}
+footer{
+text-align:center;
+padding:35px;
+color:#74849d;
+font-size:12px;
+}
+@media(max-width:700px){
+.grid{grid-template-columns:1fr}
+.features{grid-template-columns:1fr 1fr}
+main{margin:20px auto}
+}
+</style></head><body><header>
+FINORA<span>TECH</span> / APK STUDIO
+</header><main><section class="hero">
+<span class="badge">FINORA TECHNOLOGY PRODUCT</span><h1>Build Your Own<br>Android Application.</h1><p>
+Ubah website menjadi aplikasi Android dengan
+identitas dan konfigurasi milikmu sendiri.
+Bangun aplikasi tanpa ketergantungan pada
+layanan converter APK pihak ketiga.
+</p>
+</section><div class="grid"><section class="card"><h2>Create Application</h2><label>Application Name</label>
+<input id="appName" placeholder="Finora Keuangan">
+
+<label>Package Name</label>
+<input id="packageName"
+placeholder="com.finoratech.keuangan">
+
+<label>Website URL (HTTPS)</label>
+<input id="website"
+placeholder="https://websitekamu.com">
+
+<label>Version Name</label>
+<input id="version" value="1.0.0">
+
+<label>Version Code</label>
+<input id="versionCode" type="number" value="1" min="1">
+
+<button onclick="generate()">
+GENERATE CONFIGURATION
+</button><button class="secondary" onclick="resetForm()">
+RESET FORM
+</button></section><section class="card"><h2>Build Configuration</h2><p>
+Konfigurasi aplikasi yang akan digunakan
+oleh mesin Android Gradle FinoraTech.
+</p><pre id="output">Belum ada konfigurasi.</pre><button onclick="downloadConfig()">
+DOWNLOAD JSON
+</button><p id="status"></p></section></div><div class="features"><div class="feature">
+<b>01 / Web to APK</b>
+<p>Website menjadi aplikasi Android.</p>
+</div><div class="feature">
+<b>02 / Custom Identity</b>
+<p>Nama dan package aplikasi sendiri.</p>
+</div><div class="feature">
+<b>03 / No Built-in Ads</b>
+<p>Tidak menyisipkan iklan atau SDK iklan.</p>
+</div><div class="feature">
+<b>04 / Gradle Build</b>
+<p>Disiapkan untuk build Android otomatis.</p>
+</div><div class="feature">
+<b>05 / APK Download</b>
+<p>Hasil APK diunduh setelah proses build.</p>
+</div><div class="feature">
+<b>06 / Future Upgrade</b>
+<p>Siap dikembangkan menjadi APK Studio Pro.</p>
+</div></div></main><footer>
+FINORATECH © 2026<br>
+BUILD YOUR OWN DIGITAL ECOSYSTEM
+</footer><script>
+
+let configuration=null;
+
+function generate(){
+
+const name=document.getElementById("appName").value.trim();
+const pkg=document.getElementById("packageName").value.trim();
+const url=document.getElementById("website").value.trim();
+const version=document.getElementById("version").value.trim();
+const code=Number(document.getElementById("versionCode").value);
+
+if(!name||!pkg||!url||!version){
+alert("Lengkapi semua data!");
+return;
+}
+
+if(!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+)+$/.test(pkg)){
+alert("Package name tidak valid!");
+return;
+}
+
+try{
+const parsed=new URL(url);
+if(parsed.protocol!=="https:")throw Error();
+}catch(e){
+alert("Gunakan URL HTTPS yang valid!");
+return;
+}
+
+if(!Number.isSafeInteger(code)||code<1){
+alert("Version Code harus bilangan positif!");
+return;
+}
+
+configuration={
+appName:name,
+packageName:pkg,
+websiteUrl:url,
+versionCode:code,
+versionName:version
+};
+
+document.getElementById("output").textContent=
+JSON.stringify(configuration,null,2);
+
+document.getElementById("status").textContent=
+"✓ Konfigurasi berhasil dibuat.";
+
+}
+
+function downloadConfig(){
+
+if(!configuration){
+generate();
+if(!configuration)return;
+}
+
+const blob=new Blob(
+[JSON.stringify(configuration,null,2)],
+{type:"application/json"}
+);
+
+const link=document.createElement("a");
+const objectURL=URL.createObjectURL(blob);
+
+link.href=objectURL;
+link.download="app-config.json";
+link.click();
+
+setTimeout(()=>URL.revokeObjectURL(objectURL),1000);
+
+document.getElementById("status").textContent=
+"✓ File konfigurasi berhasil diunduh.";
+
+}
+
+function resetForm(){
+
+document.getElementById("appName").value="";
+document.getElementById("packageName").value="";
+document.getElementById("website").value="";
+document.getElementById("version").value="1.0.0";
+document.getElementById("versionCode").value="1";
+document.getElementById("output").textContent=
+"Belum ada konfigurasi.";
+document.getElementById("status").textContent="";
+configuration=null;
+
+}
+
+</script></body>
+</html>
